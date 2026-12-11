@@ -1,14 +1,10 @@
 import Foundation
 import SwiftUI
 import UIKit
-import UniformTypeIdentifiers
 import WebKit
 
 final class BrowserModel: NSObject, ObservableObject {
     static let homeURL = URL(string: "https://flackle.com/app")!
-
-    private var documentPicker: UIDocumentPickerViewController?
-    private var openPanelCompletion: (([URL]?) -> Void)?
 
     @Published var isLoading = true
     @Published var progress: Double = 0
@@ -169,34 +165,7 @@ extension BrowserModel: WKNavigationDelegate {
     }
 }
 
-extension BrowserModel: UIDocumentPickerDelegate {
-    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        openPanelCompletion?(urls)
-        openPanelCompletion = nil
-        documentPicker = nil
-    }
-
-    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-        openPanelCompletion?(nil)
-        openPanelCompletion = nil
-        documentPicker = nil
-    }
-}
-
 extension BrowserModel: WKUIDelegate {
-    func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping ([URL]?) -> Void) {
-        guard openPanelCompletion == nil, let host = webView.window?.rootViewController else {
-            completionHandler(nil)
-            return
-        }
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.image, .movie, .audio, .data], asCopy: true)
-        picker.allowsMultipleSelection = parameters.allowsMultipleSelection
-        picker.delegate = self
-        openPanelCompletion = completionHandler
-        documentPicker = picker
-        host.present(picker, animated: true)
-    }
-
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         guard let url = navigationAction.request.url else { return nil }
         let scheme = url.scheme?.lowercased() ?? ""

@@ -11,7 +11,7 @@ this is a client for flackle, not an official flackle app.
 - flackle.com/app in a wkwebview, with cookies kept between launches
 - a native top bar: reload, share, open in safari, copy link, about
 - pull to refresh, a load bar, and an offline card with a retry button
-- attach files with the ios document picker
+- file uploads use webkit's own picker
 - links to other apps (mailto, discord, tel) open in the right app
 - dark theme, iphone and ipad
 
