@@ -61,17 +61,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            if gh release view v1.0.0 --json isDraft --jq '.isDraft' | grep -q true; then
-              gh release upload v1.0.0 Redvern-unsigned.ipa --clobber
-              gh release edit v1.0.0 --draft=false
+          APP="$PWD/build/Release-iphoneos/Redvern.app"
+          VERSION=$(plutil -extract CFBundleShortVersionString raw "$APP/Info.plist")
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+(\.[0-9]+)*$'; then
+            echo "bad app version: $VERSION"
+            exit 1
+          fi
+          TAG="v$VERSION"
+          echo "releasing $TAG from $GITHUB_SHA"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if gh release view "$TAG" --json isDraft --jq '.isDraft' | grep -q true; then
+              gh release upload "$TAG" Redvern-unsigned.ipa --clobber
+              gh release edit "$TAG" --draft=false
             fi
-            echo "v1.0.0 already exists"
+            echo "$TAG already exists"
             exit 0
           fi
-          gh release create v1.0.0 Redvern-unsigned.ipa \
-            --title "Redvern 1.0.0" \
-            --notes "first redvern build for ios. native swiftui shell for flackle.com/app. unsigned ipa, sideload with altstore or sideloadly." \
+          gh release create "$TAG" Redvern-unsigned.ipa \
+            --title "Redvern $VERSION" \
+            --notes "redvern $VERSION for ios. native swiftui shell for flackle.com/app. unsigned ipa, sideload with altstore or sideloadly." \
             --target "$GITHUB_SHA" \
             --draft
-          gh release edit v1.0.0 --draft=false
+          gh release edit "$TAG" --draft=false
