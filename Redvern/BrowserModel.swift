@@ -152,20 +152,18 @@ extension BrowserModel: WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-        let code = (error as NSError).code
-        if code == NSURLErrorCancelled {
-            endRefresh()
-            return
-        }
-        isLoading = false
-        errorMessage = message(for: error)
-        endRefresh()
+        fail(error, in: webView)
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-        let code = (error as NSError).code
-        if code == NSURLErrorCancelled {
-            endRefresh()
+        fail(error, in: webView)
+    }
+
+    // reload() during a pull cancels the old load. Keep the spinner until the
+    // replacement load finishes, and only stop it when nothing is loading.
+    private func fail(_ error: Error, in webView: WKWebView) {
+        if (error as NSError).code == NSURLErrorCancelled {
+            if !webView.isLoading { endRefresh() }
             return
         }
         isLoading = false
