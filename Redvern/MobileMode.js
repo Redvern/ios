@@ -13,18 +13,24 @@
   const menuIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 6.75A.75.75 0 0 1 3.75 6h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 6.75ZM3 12a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 12Zm0 5.25a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/></svg>`;
   const backIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z" clip-rule="evenodd"/></svg>`;
   const peopleIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 6.375a4.125 4.125 0 1 1 8.25 0 4.125 4.125 0 0 1-8.25 0ZM14.25 8.625a3.375 3.375 0 1 1 6.75 0 3.375 3.375 0 0 1-6.75 0ZM1.5 19.125a7.125 7.125 0 0 1 14.25 0v.003l-.001.119a.75.75 0 0 1-.363.63 13.067 13.067 0 0 1-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 0 1-.364-.63l-.001-.122ZM17.25 19.128l-.001.144a2.25 2.25 0 0 1-.233.96 10.088 10.088 0 0 0 5.06-1.01.75.75 0 0 0 .42-.643 4.875 4.875 0 0 0-6.957-4.611 8.586 8.586 0 0 1 1.71 5.157v.003Z"/></svg>`;
+  const closeIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L10.94 12l-5.72 5.72a.75.75 0 1 0 1.06 1.06L12 13.06l5.72 5.72a.75.75 0 1 0 1.06-1.06L13.06 12l5.72-5.72a.75.75 0 0 0-1.06-1.06L12 10.94 6.28 5.22Z" clip-rule="evenodd"/></svg>`;
 
   const css = `
 [aria-label="Flackle Mobile coming soon"] { display: none !important; }
 html.fm-mobile, html.fm-mobile body { overflow: hidden !important; overscroll-behavior: none; }
 html.fm-mobile { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-html.fm-mobile :is(input, textarea, select) { font-size: 16px !important; }
+html.fm-mobile :is(input, textarea, select, [contenteditable=''], [contenteditable='true'], [contenteditable='plaintext-only']) { font-size: 16px !important; }
 html.fm-mobile body { position: fixed !important; left: 0; right: 0; top: var(--fm-mobile-top, 0px); height: var(--fm-mobile-height, 100dvh); }
 html.fm-mobile :is(body > div[data-simplebar].w-full, .relative.flex.h-screen.w-screen) { height: calc(var(--fm-mobile-height, 100dvh) - var(--titlebar-h, 0px)) !important; }
 html.fm-mobile ${left} { position: fixed !important; top: var(--titlebar-h, 0px); bottom: 0; left: 0; height: auto !important; z-index: 60; transform: translateX(-100%); will-change: transform; contain: layout paint; }
-html.fm-mobile ${left} .w-72 { width: min(288px, calc(100vw - 126px)) !important; }
+html.fm-mobile ${left} .w-72 { width: min(288px, calc(100vw - 126px)) !important; padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important; }
+html.fm-mobile ${left} .w-72 :is(a, button, [role="button"], [data-sidebar-context-owner], [data-self-card-trigger]) { min-height: 44px !important; }
 html.fm-mobile ${right} { position: fixed !important; top: var(--titlebar-h, 0px); bottom: 0; right: 0; height: auto !important; z-index: 60; width: min(320px, calc(100vw - 56px)) !important; transform: translateX(100%); will-change: transform; contain: layout paint; }
 html.fm-mobile ${right} > div > .shrink-0.h-13 { display: none !important; }
+.fm-mobile-drawer-head { display: none; }
+html.fm-mobile .fm-mobile-drawer-head { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; height: 48px; padding: 0 4px 0 16px; border-bottom: 1px solid rgb(255 255 255 / .08); font-size: 15px; font-weight: 600; color: rgb(255 255 255 / .9); }
+html.fm-mobile ${right} .simplebar-content-wrapper { padding-bottom: env(safe-area-inset-bottom); }
+html.fm-mobile ${right} :is(a, button, [role="button"], [data-user-card-trigger]) { min-height: 44px !important; }
 html.fm-mobile .fm-mobile-scrim { display: block; position: fixed; inset: 0; z-index: 59; background: #000; opacity: 0; pointer-events: none; will-change: opacity; }
 html.fm-mobile.fm-mobile-open .fm-mobile-scrim { pointer-events: auto; }
 html.fm-mobile ${header} { z-index: 1 !important; margin-right: 0 !important; padding-left: 8px !important; padding-right: 8px !important; gap: 6px !important; }
@@ -38,6 +44,7 @@ html.fm-mobile ${left} [data-self-card-trigger] > .relative.shrink-0.overflow-vi
 html.fm-mobile ${left} [data-self-card-trigger] > .relative.shrink-0.overflow-visible > .absolute.overflow-visible { width: 40px !important; height: 40px !important; }
 html.fm-mobile ${left} [data-self-card-trigger] > .relative.shrink-0.overflow-visible > .absolute.overflow-visible { bottom: 0 !important; left: 0 !important; }
 html.fm-mobile [data-chat-compose] { padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important; }
+html.fm-mobile [data-chat-compose] :is(button[type="submit"], button[aria-label*="send" i], button[title*="send" i], button:last-child) { min-width: 44px !important; min-height: 44px !important; }
 html.fm-mobile [data-message-id], html.fm-mobile [data-sidebar-context-owner], html.fm-mobile [data-user-card-trigger] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 html.fm-mobile [data-chat-compose] .rich-composer-input + div > span > span:first-child { display: none; }
 html.fm-mobile .simplebar-content-wrapper { overflow-x: hidden !important; }
@@ -84,7 +91,6 @@ html.fm-mobile .fm-mobile-button svg { width: 24px; height: 24px; }
   let rest = 0;
   let routedAt = -Infinity;
   let touchedComposer = -Infinity;
-  let fromList = false;
 
   const isApp = () => {
     if (location.hostname !== "flackle.com") return false;
@@ -225,13 +231,22 @@ html.fm-mobile .fm-mobile-button svg { width: 24px; height: 24px; }
     if (!document.querySelector(right)) {
       document.querySelector(`${header} button[aria-label$="member list"]`)?.click();
     }
-    requestAnimationFrame(() => requestAnimationFrame(() => open("right")));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      ensure();
+      open("right");
+    }));
   });
   const backButton = button("Back to settings", backIcon, () => {
     const dialog = document.querySelector(settings);
     if (dialog) dialog.dataset.fmView = "list";
   });
   backButton.classList.add("fm-mobile-back");
+
+  const membersHead = document.createElement("div");
+  membersHead.className = "fm-mobile-drawer-head";
+  const membersTitle = document.createElement("span");
+  membersTitle.textContent = "Members";
+  membersHead.append(membersTitle, button("Close members", closeIcon, close));
 
   const mountScrim = () => {
     const drawer = document.querySelector(left);
@@ -258,6 +273,13 @@ html.fm-mobile .fm-mobile-button svg { width: 24px; height: 24px; }
         });
       }
     }
+    const members = document.querySelector(right);
+    if (members) {
+      const inner = members.firstElementChild;
+      if (inner && !membersHead.isConnected) inner.prepend(membersHead);
+    }
+    const composer = document.querySelector("[data-chat-compose] .rich-composer-input");
+    if (composer instanceof HTMLElement && composer.getAttribute("enterkeyhint") !== "send") composer.setAttribute("enterkeyhint", "send");
     mountScrim();
   };
 
@@ -310,8 +332,7 @@ html.fm-mobile .fm-mobile-button svg { width: 24px; height: 24px; }
     if (media.matches && isApp() && document.activeElement instanceof HTMLElement && document.activeElement.matches(".rich-composer-input")) {
       document.activeElement.blur();
     }
-    if (fromList) close();
-    fromList = false;
+    if (rest !== 0) close();
     sync();
   }, 300);
 
@@ -334,11 +355,6 @@ html.fm-mobile .fm-mobile-button svg { width: 24px; height: 24px; }
     close();
   };
   document.addEventListener("click", tapOutside, true);
-
-  document.addEventListener("click", (event) => {
-    const target = event.target instanceof Element ? event.target : null;
-    fromList = media.matches && isApp() && rest > 0 && Boolean(target?.closest(left)) && !target?.closest(rail) && !target?.closest("[data-self-card-trigger], button[aria-label]");
-  });
 
   document.addEventListener("focusin", (event) => {
     const target = event.target instanceof HTMLElement ? event.target : null;
