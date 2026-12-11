@@ -36,9 +36,9 @@ struct AboutView: View {
                     VStack(spacing: 0) {
                         LinkRow(title: "Flackle", detail: "flackle.com", url: URL(string: "https://flackle.com")!)
                         Divider().overlay(Theme.line)
-                        LinkRow(title: "Discord server", detail: "flackle.com/invite/AEEA-IEE", url: URL(string: "https://flackle.com/invite/AEEA-IEE")!)
+                        LinkRow(title: "Flackle server", detail: "flackle.com/invite/AEEA-IEE", url: URL(string: "https://flackle.com/invite/AEEA-IEE")!)
                         Divider().overlay(Theme.line)
-                        LinkRow(title: "Source", detail: "github.com/Jewckle/ios", url: URL(string: "https://github.com/Jewckle/ios")!)
+                        LinkRow(title: "Source", detail: "github.com/Redvern/ios", url: URL(string: "https://github.com/Redvern/ios")!)
                     }
                     .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
                     .padding(.horizontal, 20)

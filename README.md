@@ -28,7 +28,7 @@ you need a mac with xcode 16 and ios 17 or newer.
 a mac cannot sign an app for your phone without your apple account, so this repo builds an
 **unsigned** ipa in github actions and puts it on the releases page:
 
-- open the [releases page](https://github.com/Jewckle/ios/releases/latest)
+- open the [releases page](https://github.com/Redvern/ios/releases/latest)
 - download `Redvern-unsigned.ipa`
 
 the actions tab also keeps the same file as `Redvern-unsigned-ipa`.
@@ -47,6 +47,7 @@ Redvern/
   RootView.swift       top bar, load bar, error states
   BrowserModel.swift   webkit navigation, cookies, links
   WebView.swift        wkwebview and pull to refresh
+  MobileMode.js        phone layout for the flackle web app
   AboutView.swift      about sheet
   Theme.swift          colours
   Assets.xcassets      app icon, brand mark, accent colour
