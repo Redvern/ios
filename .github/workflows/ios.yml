@@ -20,6 +20,11 @@ jobs:
       - name: Show Xcode
         run: xcodebuild -version
 
+      - name: Check the JavaScript
+        run: |
+          node --check Redvern/MobileMode.js
+          node --check Redvern/RedvernMods.js
+
       - name: Build
         run: |
           set -o pipefail

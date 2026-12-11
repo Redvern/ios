@@ -44,7 +44,7 @@ html.fm-mobile ${left} [data-self-card-trigger] > .relative.shrink-0.overflow-vi
 html.fm-mobile ${left} [data-self-card-trigger] > .relative.shrink-0.overflow-visible > .absolute.overflow-visible { width: 40px !important; height: 40px !important; }
 html.fm-mobile ${left} [data-self-card-trigger] > .relative.shrink-0.overflow-visible > .absolute.overflow-visible { bottom: 0 !important; left: 0 !important; }
 html.fm-mobile [data-chat-compose] { padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important; }
-html.fm-mobile [data-chat-compose] :is(button[type="submit"], button[aria-label*="send" i], button[title*="send" i], button:last-child) { min-width: 44px !important; min-height: 44px !important; }
+html.fm-mobile [data-chat-compose] :is(button[type="submit"], button[aria-label*="send" i], button[title*="send" i]) { min-width: 44px !important; min-height: 44px !important; }
 html.fm-mobile [data-message-id], html.fm-mobile [data-sidebar-context-owner], html.fm-mobile [data-user-card-trigger] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 html.fm-mobile [data-chat-compose] .rich-composer-input + div > span > span:first-child { display: none; }
 html.fm-mobile .simplebar-content-wrapper { overflow-x: hidden !important; }
@@ -248,6 +248,12 @@ html.fm-mobile .fm-mobile-button svg { width: 24px; height: 24px; }
   membersTitle.textContent = "Members";
   membersHead.append(membersTitle, button("Close members", closeIcon, close));
 
+  const channelsHead = document.createElement("div");
+  channelsHead.className = "fm-mobile-drawer-head";
+  const channelsTitle = document.createElement("span");
+  channelsTitle.textContent = "Channels";
+  channelsHead.append(channelsTitle, button("Close channels", closeIcon, close));
+
   const mountScrim = () => {
     const drawer = document.querySelector(left);
     if (drawer && !scrim.isConnected) drawer.after(scrim);
@@ -273,6 +279,8 @@ html.fm-mobile .fm-mobile-button svg { width: 24px; height: 24px; }
         });
       }
     }
+    const channels = document.querySelector(`${left} .w-72`);
+    if (channels && !channelsHead.isConnected) channels.prepend(channelsHead);
     const members = document.querySelector(right);
     if (members) {
       const inner = members.firstElementChild;
