@@ -14,7 +14,7 @@ this is a client for flackle, not an official flackle app.
 - a native top bar: reload, share, open in safari, copy link, forward, about
 - a redvern settings item that opens the mod panel
 - pull to refresh, a load bar, and an offline card with a retry button
-- uploads pick photos and files from the phone
+- file uploads use webkit's own photo and file picker
 - links to other apps (mailto, discord, tel) open in the right app
 - dark theme, iphone and ipad
 

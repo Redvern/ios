@@ -1,7 +1,6 @@
 import Foundation
 import SwiftUI
 import UIKit
-import UniformTypeIdentifiers
 import WebKit
 
 final class BrowserModel: NSObject, ObservableObject {
@@ -17,7 +16,6 @@ final class BrowserModel: NSObject, ObservableObject {
 
     private weak var webView: WKWebView?
     private var observations: [NSKeyValueObservation] = []
-    private var uploadHandler: (([URL]?) -> Void)?
 
     func attach(_ webView: WKWebView) {
         if self.webView === webView { return }
@@ -102,12 +100,12 @@ final class BrowserModel: NSObject, ObservableObject {
     // after the Flackle settings button exists. Retry for a few seconds so the
     // menu item works on a cold start and right after login.
     func openModSettings() {
-        attemptModSettings(tries: 6)
+        attemptModSettings(tries: 10)
     }
 
     private func attemptModSettings(tries: Int) {
         guard let webView, tries > 0 else { return }
-        let script = "(function(){var r=window.__REDVERN__;if(r&&typeof r.openSettings==='function'){r.openSettings();return true;}return false;})()"
+        let script = "(function(){var r=window.__REDVERN__;if(r&&r.ready===true&&typeof r.openSettings==='function'){r.openSettings();return true;}return false;})()"
         webView.evaluateJavaScript(script) { [weak self] result, _ in
             if let number = result as? NSNumber, number.boolValue { return }
             if let opened = result as? Bool, opened { return }
@@ -209,44 +207,5 @@ extension BrowserModel: WKUIDelegate {
             UIApplication.shared.open(url)
         }
         return nil
-    }
-
-    // WebKit has its own picker on older iOS. This delegate adds multi-select
-    // and a full file browser on iOS 18.4 and newer.
-    @available(iOS 18.4, *)
-    func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping ([URL]?) -> Void) {
-        uploadHandler?(nil)
-        uploadHandler = nil
-        guard let host = Self.topViewController() else {
-            completionHandler(nil)
-            return
-        }
-        uploadHandler = completionHandler
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: true)
-        picker.allowsMultipleSelection = parameters.allowsMultipleSelection
-        picker.delegate = self
-        host.present(picker, animated: true)
-    }
-
-    private static func topViewController() -> UIViewController? {
-        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-        let scene = scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
-        var controller = scene?.windows.first(where: { $0.isKeyWindow })?.rootViewController
-        while let presented = controller?.presentedViewController {
-            controller = presented
-        }
-        return controller
-    }
-}
-
-extension BrowserModel: UIDocumentPickerDelegate {
-    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-        uploadHandler?(nil)
-        uploadHandler = nil
-    }
-
-    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        uploadHandler?(urls)
-        uploadHandler = nil
     }
 }
