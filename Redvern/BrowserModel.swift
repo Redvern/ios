@@ -211,8 +211,9 @@ extension BrowserModel: WKUIDelegate {
         return nil
     }
 
-    // Chat uploads are a file input, and a web view does nothing for it unless
-    // the shell presents a picker and returns the chosen files.
+    // WebKit has its own picker on older iOS. This delegate adds multi-select
+    // and a full file browser on iOS 18.4 and newer.
+    @available(iOS 18.4, *)
     func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping ([URL]?) -> Void) {
         uploadHandler?(nil)
         uploadHandler = nil
