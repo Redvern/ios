@@ -48,7 +48,9 @@ jobs:
           unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/Redvern"
           unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/MobileMode.js"
           unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/RedvernMods.js"
-          unzip -p Redvern-unsigned.ipa "Payload/Redvern.app/RedvernMods.js" | grep -q "developer-badge"
+          for plugin in developer-badge chat-sniper keyword-highlight message-times profile-links; do
+            unzip -p Redvern-unsigned.ipa "Payload/Redvern.app/RedvernMods.js" | grep -q "$plugin"
+          done
           unzip -p Redvern-unsigned.ipa "Payload/Redvern.app/Info.plist" > "$RUNNER_TEMP/Info.plist"
           plutil -p "$RUNNER_TEMP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion"
 
