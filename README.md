@@ -26,11 +26,12 @@ you need a mac with xcode 16 and ios 17 or newer.
 ## the ipa
 
 a mac cannot sign an app for your phone without your apple account, so this repo builds an
-**unsigned** ipa in github actions. every push to main makes one:
+**unsigned** ipa in github actions and puts it on the releases page:
 
-- open the actions tab
-- open the newest `ios` run
-- download `Redvern-unsigned-ipa`
+- open the [releases page](https://github.com/Jewckle/ios/releases/latest)
+- download `Redvern-unsigned.ipa`
+
+the actions tab also keeps the same file as `Redvern-unsigned-ipa`.
 
 then sign it on your phone or pc with [sideloadly](https://sideloadly.io) or [altstore](https://altstore.io).
 xcode can also sign it for you if you build from source.
