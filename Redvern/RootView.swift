@@ -42,7 +42,7 @@ private struct ChromeBar: View {
     var body: some View {
         HStack(spacing: 6) {
             if browser.canGoBack {
-                Button(action: browser.goBack) {
+                Button(action: browser.goBackSmart) {
                     Image(systemName: "chevron.left")
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())

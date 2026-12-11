@@ -79,6 +79,15 @@ final class BrowserModel: NSObject, ObservableObject {
         webView?.goBack()
     }
 
+    func goBackSmart() {
+        guard let webView else { return }
+        webView.evaluateJavaScript("(function(){return !!(window.__redvernBack && window.__redvernBack());})()") { [weak self] result, _ in
+            if let number = result as? NSNumber, number.boolValue { return }
+            if let handled = result as? Bool, handled { return }
+            self?.goBack()
+        }
+    }
+
     func goForward() {
         webView?.goForward()
     }
