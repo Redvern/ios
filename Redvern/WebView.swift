@@ -11,15 +11,25 @@ struct BrowserView: UIViewRepresentable {
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
 
-        // Flackle shows a mobile "coming soon" page to the iPhone user agent.
-        // Present as desktop Safari so the real web client loads, then give it
-        // the same phone layout the Windows mod uses.
-        if let scriptURL = Bundle.main.url(forResource: "MobileMode", withExtension: "js"),
-           let script = try? String(contentsOf: scriptURL, encoding: .utf8) {
+        func inject(_ name: String, at time: WKUserScriptInjectionTime) -> Bool {
+            guard let url = Bundle.main.url(forResource: name, withExtension: "js"),
+                  let script = try? String(contentsOf: url, encoding: .utf8) else {
+                return false
+            }
             configuration.userContentController.addUserScript(
-                WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+                WKUserScript(source: script, injectionTime: time, forMainFrameOnly: true)
             )
-        } else {
+            return true
+        }
+
+        // Flackle shows a mobile "coming soon" page to the iPhone user agent.
+        // Present as desktop Safari so the real web client loads. The mods run
+        // before the page so settings and plugins are ready on first render,
+        // and the phone layout runs after the DOM exists.
+        if !inject("RedvernMods", at: .atDocumentStart) {
+            assertionFailure("RedvernMods.js is missing from the app bundle.")
+        }
+        if !inject("MobileMode", at: .atDocumentEnd) {
             assertionFailure("MobileMode.js is missing from the app bundle.")
         }
 

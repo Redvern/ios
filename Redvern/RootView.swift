@@ -69,6 +69,14 @@ private struct ChromeBar: View {
                 Button(action: browser.loadHome) {
                     Label("Home", systemImage: "house")
                 }
+                Button(action: browser.goForward) {
+                    Label("Forward", systemImage: "chevron.forward")
+                }
+                .disabled(!browser.canGoForward)
+                Divider()
+                Button(action: browser.openModSettings) {
+                    Label("Redvern settings", systemImage: "slider.horizontal.3")
+                }
                 Divider()
                 ShareLink(item: browser.currentURL ?? BrowserModel.homeURL) {
                     Label("Share", systemImage: "square.and.arrow.up")

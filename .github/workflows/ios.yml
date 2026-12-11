@@ -47,6 +47,8 @@ jobs:
         run: |
           unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/Redvern"
           unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/MobileMode.js"
+          unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/RedvernMods.js"
+          unzip -p Redvern-unsigned.ipa "Payload/Redvern.app/RedvernMods.js" | grep -q "developer-badge"
           unzip -p Redvern-unsigned.ipa "Payload/Redvern.app/Info.plist" > "$RUNNER_TEMP/Info.plist"
           plutil -p "$RUNNER_TEMP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion"
 
@@ -80,7 +82,7 @@ jobs:
           fi
           gh release create "$TAG" Redvern-unsigned.ipa \
             --title "Redvern $VERSION" \
-            --notes "redvern $VERSION for ios. native swiftui shell for flackle.com/app. unsigned ipa, sideload with altstore or sideloadly." \
+            --notes "redvern $VERSION for ios. native swiftui shell for flackle.com/app with the redvern mods, plugins, themes and quickcss. unsigned ipa, sideload with altstore or sideloadly." \
             --target "$GITHUB_SHA" \
             --draft
           gh release edit "$TAG" --draft=false
