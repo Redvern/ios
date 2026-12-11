@@ -10,9 +10,21 @@ struct BrowserView: UIViewRepresentable {
         configuration.websiteDataStore = .default()
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
-        configuration.applicationNameForUserAgent = "Redvern-iOS/1.0"
+
+        // Flackle shows a mobile "coming soon" page to the iPhone user agent.
+        // Present as desktop Safari so the real web client loads, then give it
+        // the same phone layout the Windows mod uses.
+        if let scriptURL = Bundle.main.url(forResource: "MobileMode", withExtension: "js"),
+           let script = try? String(contentsOf: scriptURL, encoding: .utf8) {
+            configuration.userContentController.addUserScript(
+                WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+            )
+        } else {
+            assertionFailure("MobileMode.js is missing from the app bundle.")
+        }
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
+        webView.customUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15 Redvern-iOS/1.0"
         webView.allowsBackForwardNavigationGestures = true
         webView.scrollView.contentInsetAdjustmentBehavior = .automatic
         webView.scrollView.keyboardDismissMode = .interactive
