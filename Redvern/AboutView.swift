@@ -21,14 +21,14 @@ struct AboutView: View {
                         .scaledToFit()
                         .frame(width: 88, height: 88)
                     VStack(spacing: 4) {
-                        Text("Jewckle for iOS")
+                        Text("Redvern for iOS")
                             .font(.title2.bold())
                             .foregroundStyle(Theme.text)
                         Text("Version \(version) (\(build))")
                             .font(.footnote)
                             .foregroundStyle(Theme.muted)
                     }
-                    Text("A small client for Flackle, with the Jewckle mark.")
+                    Text("A small client for Flackle, with the Redvern mark.")
                         .multilineTextAlignment(.center)
                         .foregroundStyle(Theme.muted)
                         .padding(.horizontal, 30)

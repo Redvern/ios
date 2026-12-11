@@ -10,7 +10,7 @@ struct BrowserView: UIViewRepresentable {
         configuration.websiteDataStore = .default()
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
-        configuration.applicationNameForUserAgent = "Jewckle-iOS/1.0"
+        configuration.applicationNameForUserAgent = "Redvern-iOS/1.0"
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.allowsBackForwardNavigationGestures = true

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct JewckleApp: App {
+struct RedvernApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()

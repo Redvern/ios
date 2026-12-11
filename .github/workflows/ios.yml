@@ -24,8 +24,8 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild \
-            -project Jewckle.xcodeproj \
-            -target Jewckle \
+            -project Redvern.xcodeproj \
+            -target Redvern \
             -configuration Release \
             -sdk iphoneos \
             SYMROOT="$PWD/build" \
@@ -36,22 +36,22 @@ jobs:
 
       - name: Package unsigned IPA
         run: |
-          APP="$PWD/build/Release-iphoneos/Jewckle.app"
+          APP="$PWD/build/Release-iphoneos/Redvern.app"
           test -d "$APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry Jewckle-unsigned.ipa Payload
-          ls -lh Jewckle-unsigned.ipa
+          zip -qry Redvern-unsigned.ipa Payload
+          ls -lh Redvern-unsigned.ipa
 
       - name: Check the IPA
         run: |
-          unzip -l Jewckle-unsigned.ipa | grep -q "Payload/Jewckle.app/Jewckle"
-          unzip -p Jewckle-unsigned.ipa "Payload/Jewckle.app/Info.plist" > "$RUNNER_TEMP/Info.plist"
+          unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/Redvern"
+          unzip -p Redvern-unsigned.ipa "Payload/Redvern.app/Info.plist" > "$RUNNER_TEMP/Info.plist"
           plutil -p "$RUNNER_TEMP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion"
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Jewckle-unsigned-ipa
-          path: Jewckle-unsigned.ipa
+          name: Redvern-unsigned-ipa
+          path: Redvern-unsigned.ipa
           if-no-files-found: error

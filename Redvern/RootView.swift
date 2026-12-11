@@ -47,7 +47,7 @@ private struct ChromeBar: View {
                 .scaledToFit()
                 .frame(width: 26, height: 26)
                 .accessibilityHidden(true)
-            Text("Jewckle")
+            Text("Redvern")
                 .font(.system(size: 17, weight: .bold))
                 .foregroundStyle(Theme.text)
             Spacer(minLength: 8)
@@ -69,7 +69,7 @@ private struct ChromeBar: View {
                 }
                 Divider()
                 Button { showAbout = true } label: {
-                    Label("About Jewckle", systemImage: "info.circle")
+                    Label("About Redvern", systemImage: "info.circle")
                 }
             } label: {
                 Image(systemName: "ellipsis.circle")
