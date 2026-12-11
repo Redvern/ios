@@ -40,7 +40,15 @@ private struct ChromeBar: View {
     @Binding var showAbout: Bool
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 6) {
+            if browser.canGoBack {
+                Button(action: browser.goBack) {
+                    Image(systemName: "chevron.left")
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Back")
+            }
             Image("BrandMark")
                 .resizable()
                 .interpolation(.high)
@@ -53,11 +61,15 @@ private struct ChromeBar: View {
             Spacer(minLength: 8)
             Button(action: browser.reload) {
                 Image(systemName: "arrow.clockwise")
-                    .frame(width: 34, height: 34)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel("Reload")
             Menu {
+                Button(action: browser.loadHome) {
+                    Label("Home", systemImage: "house")
+                }
+                Divider()
                 ShareLink(item: browser.currentURL ?? BrowserModel.homeURL) {
                     Label("Share", systemImage: "square.and.arrow.up")
                 }
@@ -73,7 +85,7 @@ private struct ChromeBar: View {
                 }
             } label: {
                 Image(systemName: "ellipsis.circle")
-                    .frame(width: 34, height: 34)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel("More")
