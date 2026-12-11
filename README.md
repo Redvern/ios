@@ -1,0 +1,57 @@
+# jewckle for ios
+
+a small ios app for flackle. it puts flackle.com/app in a native swiftui shell with the jewckle mark,
+a real top bar, pull to refresh, and a share menu. the login stays in the app, so you sign in once.
+
+this is a client for flackle, not an official flackle app.
+
+## what you get
+
+- the jewckle hummingbird in the top bar and the app icon
+- flackle.com/app in a wkwebview, with cookies kept between launches
+- a native top bar: reload, share, open in safari, copy link, about
+- pull to refresh, a load bar, and an offline card with a retry button
+- links to other apps (mailto, discord, tel) open in the right app
+- dark theme, iphone and ipad
+
+## open it
+
+you need a mac with xcode 16 and ios 17 or newer.
+
+1. `open Jewckle.xcodeproj`
+2. pick your team under Signing and Capabilities
+3. pick your iphone and press run
+
+## the ipa
+
+a mac cannot sign an app for your phone without your apple account, so this repo builds an
+**unsigned** ipa in github actions. every push to main makes one:
+
+- open the actions tab
+- open the newest `ios` run
+- download `Jewckle-unsigned-ipa`
+
+then sign it on your phone or pc with [sideloadly](https://sideloadly.io) or [altstore](https://altstore.io).
+xcode can also sign it for you if you build from source.
+
+the ipa is not on the app store. apple usually rejects a plain web wrapper (guideline 4.2), so this
+is a sideload build.
+
+## structure
+
+```
+Jewckle/
+  JewckleApp.swift     app entry
+  RootView.swift       top bar, load bar, error states
+  BrowserModel.swift   webkit navigation, cookies, links
+  WebView.swift        wkwebview and pull to refresh
+  AboutView.swift      about sheet
+  Theme.swift          colours
+  Assets.xcassets      app icon, brand mark, accent colour
+Jewckle.xcodeproj
+.github/workflows/ios.yml
+```
+
+## licence
+
+gpl-3.0, same as the jewckle app.

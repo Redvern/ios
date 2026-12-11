@@ -1,0 +1,57 @@
+name: ios
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build unsigned ipa
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: xcodebuild -version
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Jewckle.xcodeproj \
+            -target Jewckle \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP="$PWD/build/Release-iphoneos/Jewckle.app"
+          test -d "$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry Jewckle-unsigned.ipa Payload
+          ls -lh Jewckle-unsigned.ipa
+
+      - name: Check the IPA
+        run: |
+          unzip -l Jewckle-unsigned.ipa | grep -q "Payload/Jewckle.app/Jewckle"
+          unzip -p Jewckle-unsigned.ipa "Payload/Jewckle.app/Info.plist" > "$RUNNER_TEMP/Info.plist"
+          plutil -p "$RUNNER_TEMP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jewckle-unsigned-ipa
+          path: Jewckle-unsigned.ipa
+          if-no-files-found: error
