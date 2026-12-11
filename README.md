@@ -11,6 +11,7 @@ this is a client for flackle, not an official flackle app.
 - the redvern hummingbird in the top bar and the app icon
 - flackle.com/app in a wkwebview, with cookies kept between launches
 - the redvern mods: plugins, themes, quickcss and the settings tab
+- the redvern theme on the servers, channels and chat, on by default
 - a native top bar: reload, share, open in safari, copy link, forward, about
 - a redvern settings item that opens the mod panel
 - pull to refresh, a load bar, and an offline card with a retry button
