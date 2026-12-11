@@ -153,7 +153,10 @@ extension BrowserModel: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         let code = (error as NSError).code
-        if code == NSURLErrorCancelled { return }
+        if code == NSURLErrorCancelled {
+            endRefresh()
+            return
+        }
         isLoading = false
         errorMessage = message(for: error)
         endRefresh()
@@ -161,7 +164,10 @@ extension BrowserModel: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         let code = (error as NSError).code
-        if code == NSURLErrorCancelled { return }
+        if code == NSURLErrorCancelled {
+            endRefresh()
+            return
+        }
         isLoading = false
         errorMessage = message(for: error)
         endRefresh()
