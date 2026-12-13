@@ -53,7 +53,7 @@ jobs:
           unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/Redvern"
           unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/MobileMode.js"
           unzip -l Redvern-unsigned.ipa | grep -q "Payload/Redvern.app/RedvernMods.js"
-          for plugin in developer-badge chat-sniper keyword-highlight message-times profile-links; do
+          for plugin in developer-badge focus-mode bookmarks quick-switcher theme-clock chat-sniper keyword-highlight message-times profile-links blur-media bold-names char-count clock compact-chat copy-id copy-message copy-quote hide-reactions hide-typing high-contrast hover-highlight message-dividers no-embeds reduce-motion rounded-avatars scroll-top slash-search small-images underline-links; do
             unzip -p Redvern-unsigned.ipa "Payload/Redvern.app/RedvernMods.js" | grep -q "$plugin"
           done
           unzip -p Redvern-unsigned.ipa "Payload/Redvern.app/Info.plist" > "$RUNNER_TEMP/Info.plist"
