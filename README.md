@@ -10,7 +10,7 @@ this is a client for flackle, not an official flackle app.
 
 - the redvern hummingbird in the top bar and the app icon
 - flackle.com/app in a wkwebview, with cookies kept between launches
-- the redvern mods: 29 plugins, themes, quickcss and the settings tab; every plugin starts off
+- the redvern mods: 28 plugins, the built-in developer badge, themes, quickcss and the settings tab; every plugin starts off
 - the redvern theme, available in themes, off by default
 - a native top bar: reload, share, open in safari, copy link, forward, about
 - a redvern settings item that opens the mod panel
